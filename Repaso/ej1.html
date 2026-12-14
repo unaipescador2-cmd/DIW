@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document</title>
+<style>
+  :root{--crema:#F6F1E7;--tinta:#2A1F1A;--cafe:#5B3A29;--terracota:#A64A22;--arena:#E8DCC8;--linea:#D9CBB2}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--crema);color:var(--tinta);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  h1,h2,h3,h4,h5,h6,p,ul,ol,li,table,caption,fieldset,legend,figure,dl{margin:0;padding:0}
+  ul{list-style:none}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .envoltorio{max-width:980px;margin:0 auto;padding:0 24px}
+
+  .cabecera{background:var(--crema);border-bottom:1px solid var(--linea)}
+  .cabecera .envoltorio{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+  .marca{display:block;text-decoration:none}
+  .marca img{height:44px;width:auto}
+  .menu,.menu ul{display:flex;gap:28px;list-style:none}
+  .op{cursor:pointer;color:var(--cafe);font-size:15px;font-weight:600;text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}
+  .op:hover{border-bottom-color:var(--terracota)}
+  .op:focus-visible{outline:3px solid var(--terracota);outline-offset:3px}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 44px}
+  .hero-etiqueta{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracota);font-weight:700;margin-bottom:14px}
+  .hero-titulo{font:700 46px/1.1 Georgia,"Times New Roman",serif;margin-bottom:18px}
+  .hero-texto{font-size:18px;color:#3F2F26;margin-bottom:26px;max-width:46ch}
+  .hero img{width:100%;height:auto;border-radius:8px}
+  .boton{display:inline-block;background:var(--terracota);color:#fff;font:700 16px/1 system-ui,Arial,sans-serif;padding:15px 26px;border-radius:4px;border:0;cursor:pointer;text-decoration:none}
+  .boton:hover{background:#8B3A18}
+  .boton:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+
+  .seccion{padding:44px 0;border-top:1px solid var(--linea);scroll-margin-top:12px}
+  .seccion-titulo{font:700 30px/1.2 Georgia,"Times New Roman",serif;margin-bottom:8px}
+  .seccion-sub{color:#5B4A3F;margin-bottom:26px;max-width:60ch}
+
+  .fichas{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .ficha{background:#fff;border:1px solid var(--linea);border-radius:6px;overflow:hidden}
+  .ficha img{width:100%;height:150px;object-fit:cover}
+  .ficha-cuerpo{padding:18px}
+  .ficha-titulo{font:700 20px/1.25 Georgia,"Times New Roman",serif;margin-bottom:6px}
+  .ficha-texto{font-size:15px;color:#4A3A30;margin-bottom:12px}
+  .mas{color:var(--terracota);font-weight:700;font-size:15px}
+
+  .carta{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px}
+  .carta-titulo{font:700 20px/1.25 Georgia,"Times New Roman",serif;margin-bottom:10px}
+  .carta-lista{font-size:16px;line-height:1.9}
+  .carta-lista li::before{content:"- "}
+  .carta-pdf{margin-top:12px;font-size:15px}
+
+  .destacado{background:var(--arena);border-left:6px solid var(--terracota);padding:20px 24px;margin-top:34px;border-radius:0 6px 6px 0}
+  .destacado-titulo{font:700 18px/1.3 Georgia,"Times New Roman",serif;margin-bottom:4px}
+
+  .horarios{width:100%;max-width:560px}
+  table.horarios{border-collapse:collapse;table-layout:fixed}
+  table.horarios caption{caption-side:top;text-align:left;color:#5B4A3F;margin-bottom:14px}
+  table.horarios th,table.horarios td{text-align:left;font-weight:400;padding:11px 0;border-bottom:1px solid var(--linea)}
+  table.horarios th{font-weight:700;width:50%}
+  .fila{display:flex;border-bottom:1px solid var(--linea)}
+  .celda{flex:1;padding:11px 0}
+  .celda-fuerte{flex:1;padding:11px 0;font-weight:700}
+
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;max-width:760px}
+  .campo{border:0;min-width:0}
+  .campo-ancho{grid-column:1 / -1}
+  .campo label,.etiqueta{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+  .entrada{width:100%;padding:12px;border:1px solid #AE9B80;border-radius:4px;background:#fff;font:inherit;color:inherit}
+  textarea.entrada{min-height:96px;resize:vertical}
+  .entrada:focus-visible{outline:3px solid var(--terracota);outline-offset:1px}
+  .grupo-titulo{font-size:14px;font-weight:700;margin-bottom:8px;padding:0}
+  .opciones{display:flex;gap:26px;flex-wrap:wrap}
+  .opciones label{font-weight:400;margin:0;display:flex;gap:8px;align-items:center;font-size:16px}
+  .check,.campo .check{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:400;margin:0}
+  .nota{font-size:14px;color:#5B4A3F}
+  .estado{min-height:24px;font-weight:700;color:var(--terracota)}
+
+  .pie{background:var(--tinta);color:#F6F1E7;margin-top:30px}
+  .pie .envoltorio{padding-top:28px;padding-bottom:28px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:15px}
+  .pie a{color:#F6F1E7}
+
+  @media (max-width:760px){
+    .hero,.carta,.form{grid-template-columns:1fr}
+    .fichas{grid-template-columns:1fr}
+    .menu,.menu ul{gap:16px;flex-wrap:wrap}
+    .hero-titulo{font-size:36px}
+  }
+</style>
+</head>
+<body>
+
+<div class="cabecera">
+  <div class="envoltorio">
+    <div class="marca"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20230%2056%22%20width%3D%22230%22%20height%3D%2256%22%3E%20%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%2222%22%20fill%3D%22%23A64A22%22%2F%3E%20%3Cellipse%20cx%3D%2228%22%20cy%3D%2228%22%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23F6F1E7%22%20transform%3D%22rotate(25%2028%2028)%22%2F%3E%20%3Cpath%20d%3D%22M22%2040%20C28%2030%2028%2026%2034%2016%22%20stroke%3D%22%23A64A22%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Ctext%20x%3D%2262%22%20y%3D%2236%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22%232A1F1A%22%3ELa%20Tostadora%3C%2Ftext%3E%20%3C%2Fsvg%3E"></div>
+    <div class="menu"><span class="op" onclick="ir('carta')">Carta</span><span class="op" onclick="ir('horarios')">Horarios</span><span class="op" onclick="ir('reserva')">Reservas</span></div>
+  </div>
+</div>
+
+<div class="contenido">
+  <div class="envoltorio">
+
+    <div class="hero">
+      <div>
+        <div class="hero-etiqueta">Cafetería de barrio</div>
+        <div class="hero-titulo">Café de especialidad, sin prisa</div>
+        <div class="hero-texto">Tostamos poco y a menudo. Pide un café, siéntate y deja que la tarde se alargue.</div>
+        <div class="boton" onclick="ir('reserva')">Reservar mesa</div>
+      </div>
+      <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%20width%3D%22560%22%20height%3D%22420%22%3E%20%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23E8DCC8%22%2F%3E%20%3Ccircle%20cx%3D%22400%22%20cy%3D%22130%22%20r%3D%2292%22%20fill%3D%22%23E3B04B%22%2F%3E%20%3Crect%20x%3D%220%22%20y%3D%22320%22%20width%3D%22560%22%20height%3D%22100%22%20fill%3D%22%23D9C7A6%22%2F%3E%20%3Cellipse%20cx%3D%22280%22%20cy%3D%22332%22%20rx%3D%22168%22%20ry%3D%2226%22%20fill%3D%22%23BFA67C%22%2F%3E%20%3Cpath%20d%3D%22M170%20190%20H390%20V250%20C390%20306%20346%20340%20280%20340%20C214%20340%20170%20306%20170%20250%20Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%20%3Cpath%20d%3D%22M390%20208%20H416%20C446%20208%20446%20270%20410%20270%20H386%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%2216%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cellipse%20cx%3D%22280%22%20cy%3D%22190%22%20rx%3D%22110%22%20ry%3D%2216%22%20fill%3D%22%235B3A29%22%2F%3E%20%3Cpath%20d%3D%22M236%20150%20C216%20120%20256%20104%20236%2070%22%20stroke%3D%22%23A64A22%22%20stroke-width%3D%229%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.8%22%2F%3E%20%3Cpath%20d%3D%22M284%20150%20C264%20114%20304%20100%20284%2062%22%20stroke%3D%22%23A64A22%22%20stroke-width%3D%229%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.8%22%2F%3E%20%3Cpath%20d%3D%22M332%20150%20C312%20120%20352%20106%20332%2074%22%20stroke%3D%22%23A64A22%22%20stroke-width%3D%229%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.8%22%2F%3E%20%3C%2Fsvg%3E" alt="IMG_4032.jpg">
+    </div>
+
+    <div class="seccion" id="carta">
+      <h3 class="seccion-titulo">Nuestros cafés</h3>
+      <div class="seccion-sub">Tres orígenes de temporada. Cambiamos la selección cada pocas semanas.</div>
+      <div class="fichas">
+        <div class="ficha">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20220%22%20width%3D%22400%22%20height%3D%22220%22%3E%20%3Crect%20width%3D%22400%22%20height%3D%22220%22%20fill%3D%22%23E8DCC8%22%2F%3E%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22110%22%20r%3D%2278%22%20fill%3D%22%23F6F1E7%22%2F%3E%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22110%22%20r%3D%2256%22%20fill%3D%22%235B3A29%22%2F%3E%20%3Cpath%20d%3D%22M170%2098%20C186%2086%20214%2086%20230%2098%22%20stroke%3D%22%23A64A22%22%20stroke-width%3D%227%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="foto">
+          <div class="ficha-cuerpo">
+            <h5 class="ficha-titulo">Etiopía Yirgacheffe</h5>
+            <div class="ficha-texto">Floral y ligero, con notas de cítrico. Pensado para filtro.</div>
+            <a class="mas" href="#">Más</a>
+          </div>
+        </div>
+        <div class="ficha">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20220%22%20width%3D%22400%22%20height%3D%22220%22%3E%20%3Crect%20width%3D%22400%22%20height%3D%22220%22%20fill%3D%22%23D9C7A6%22%2F%3E%20%3Cpath%20d%3D%22M140%2040%20H260%20L276%20190%20H124%20Z%22%20fill%3D%22%23A64A22%22%2F%3E%20%3Crect%20x%3D%22140%22%20y%3D%2230%22%20width%3D%22120%22%20height%3D%2222%22%20fill%3D%22%238B3A18%22%2F%3E%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22118%22%20rx%3D%2238%22%20ry%3D%2248%22%20fill%3D%22%23F6F1E7%22%2F%3E%20%3Cpath%20d%3D%22M186%20140%20C196%20116%20196%20108%20210%2088%22%20stroke%3D%22%23A64A22%22%20stroke-width%3D%226%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="foto">
+          <div class="ficha-cuerpo">
+            <h5 class="ficha-titulo">Colombia Huila</h5>
+            <div class="ficha-texto">Dulce, con caramelo y fruta roja. Equilibrado en espresso.</div>
+            <a class="mas" href="#">Más</a>
+          </div>
+        </div>
+        <div class="ficha">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20220%22%20width%3D%22400%22%20height%3D%22220%22%3E%20%3Crect%20width%3D%22400%22%20height%3D%22220%22%20fill%3D%22%23C9B48C%22%2F%3E%20%3Cg%20fill%3D%22%233A2417%22%3E%20%3Cellipse%20cx%3D%22130%22%20cy%3D%22110%22%20rx%3D%2234%22%20ry%3D%2246%22%20transform%3D%22rotate(-25%20130%20110)%22%2F%3E%20%3Cellipse%20cx%3D%22205%22%20cy%3D%2288%22%20rx%3D%2234%22%20ry%3D%2246%22%20transform%3D%22rotate(15%20205%2088)%22%2F%3E%20%3Cellipse%20cx%3D%22268%22%20cy%3D%22132%22%20rx%3D%2234%22%20ry%3D%2246%22%20transform%3D%22rotate(-10%20268%20132)%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20stroke%3D%22%23C9B48C%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M112%20134%20C126%20112%20130%2098%20148%2082%22%2F%3E%20%3Cpath%20d%3D%22M214%2062%20C206%2086%20206%2098%20196%20116%22%2F%3E%20%3Cpath%20d%3D%22M262%20160%20C268%20138%20270%20122%20276%20102%22%2F%3E%20%3C%2Fg%3E%3C%2Fsvg%3E" alt="foto">
+          <div class="ficha-cuerpo">
+            <h5 class="ficha-titulo">Brasil Cerrado</h5>
+            <div class="ficha-texto">Cuerpo medio y chocolate. El que más pedimos con leche.</div>
+            <a class="mas" href="#">Más</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="carta">
+        <div>
+          <div class="carta-titulo">En barra</div>
+          <div class="carta-lista">- Espresso, 1,60 €<br>- Cortado, 1,80 €<br>- Filtro, 2,40 €<br>- Capuchino, 2,60 €</div>
+        </div>
+        <div>
+          <div class="carta-titulo">Para acompañar</div>
+          <div class="carta-lista">- Tostada con tomate, 3,20 €<br>- Bizcocho de naranja, 2,80 €<br>- Cookie de avena, 2,20 €</div>
+          <div class="carta-pdf">Carta completa en PDF: <a href="carta.pdf">pincha aquí</a></div>
+        </div>
+      </div>
+
+      <div class="destacado">
+        <div class="destacado-titulo">Hoy en la barra</div>
+        <div>Café de Etiopía en filtro, hasta que se acabe el kilo.</div>
+      </div>
+    </div>
+
+    <div class="seccion" id="horarios">
+      <h4 class="seccion-titulo">Horarios</h4>
+      <div class="seccion-sub">Cuándo abrimos</div>
+      <div class="horarios">
+        <div class="fila"><div class="celda-fuerte">Lunes a viernes</div><div class="celda">8:00 a 20:00</div></div>
+        <div class="fila"><div class="celda-fuerte">Sábado</div><div class="celda">9:00 a 14:00</div></div>
+        <div class="fila"><div class="celda-fuerte">Domingo</div><div class="celda">Cerrado</div></div>
+      </div>
+    </div>
+
+    <div class="seccion" id="reserva">
+      <h2 class="seccion-titulo">Reserva tu mesa</h2>
+      <div class="seccion-sub">Reservamos mesas para grupos de hasta seis personas.</div>
+      <div class="form">
+        <div class="campo"><input class="entrada" type="text" placeholder="Nombre"></div>
+        <div class="campo"><input class="entrada" type="email" placeholder="Correo electrónico"></div>
+        <div class="campo">
+          <select class="entrada"><option>Personas</option><option>1 o 2</option><option>3 o 4</option><option>5 o 6</option></select>
+        </div>
+        <div class="campo">
+          <div class="grupo-titulo">Zona preferida</div>
+          <div class="opciones"><div><input type="radio" name="zona"> Interior</div><div><input type="radio" name="zona"> Terraza</div></div>
+        </div>
+        <div class="campo campo-ancho"><textarea class="entrada" placeholder="Comentarios (alergias, cumpleaños, carrito de bebé...)"></textarea></div>
+        <div class="campo campo-ancho"><div class="check"><input type="checkbox"> Acepto la política de privacidad</div></div>
+        <div class="campo campo-ancho nota">Todos los campos son obligatorios, salvo los comentarios.</div>
+        <div class="campo campo-ancho"><a href="#" class="boton" onclick="enviar();return false">Enviar</a></div>
+        <div class="campo campo-ancho estado" id="estado"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="pie">
+  <div class="envoltorio">
+    <div>La Tostadora · Calle Mayor, 12</div>
+    <div>hola@latostadora.example</div>
+  </div>
+</div>
+
+<script>
+function ir(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function enviar(){document.getElementById('estado').textContent='Reserva enviada. (Demostración: no se ha guardado nada.)'}
+</script>
+</body>
+</html>
