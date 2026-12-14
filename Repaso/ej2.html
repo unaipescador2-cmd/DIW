@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senda Viva · Club de senderismo de la Sierra Norte</title>
+<style>
+  :root { --verde:#2F5D3A; --verde-osc:#1E2A22; --crema:#F4EFE3; --ocre:#D9A441; --linea:#D8D0BC; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: var(--crema); color: var(--verde-osc); line-height: 1.5; }
+  h1, h2, h3, h4, h5, h6, p, ul, blockquote, figure { margin: 0; padding: 0; font-weight: normal; }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+
+  .cabecera { background: #fff; border-bottom: 3px solid var(--verde); }
+  .cabecera .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+  .logo { display: inline-block; line-height: 0; }
+  .menu { display: flex; gap: 26px; font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; }
+  .menu a { text-decoration: none; padding: 6px 2px; border-bottom: 2px solid transparent; }
+  .menu a:hover, .menu a:focus-visible { border-bottom-color: var(--ocre); }
+
+  .pagina { display: grid; grid-template-columns: 1fr 300px; gap: 40px; padding-top: 34px; padding-bottom: 50px; align-items: start; }
+
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; margin-bottom: 38px; }
+  .hero-titulo { font-size: 40px; line-height: 1.12; font-weight: bold; }
+  .eslogan { font-family: Arial, sans-serif; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--verde); margin: 14px 0 12px; font-weight: bold; }
+  .hero-intro { font-size: 17px; }
+  .hero img { width: 100%; height: auto; display: block; border-radius: 6px; }
+
+  .bloque { margin-bottom: 38px; }
+  .sec-titulo { font-size: 28px; font-weight: bold; line-height: 1.2; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--verde); }
+
+  .proxima { background: var(--verde); color: var(--crema); padding: 24px 26px; border-radius: 6px; }
+  .proxima .sec-titulo { border-bottom-color: var(--ocre); }
+  .fecha { font-size: 22px; font-weight: bold; color: var(--ocre); margin-bottom: 6px; }
+  .detalle { font-size: 17px; margin-bottom: 16px; }
+  .boton { display: inline-block; font-family: Arial, sans-serif; font-weight: bold; font-size: 15px; background: var(--ocre); color: var(--verde-osc); text-decoration: none; padding: 10px 20px; border-radius: 4px; }
+  .boton:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  .fichas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ficha { background: #fff; border: 1px solid var(--linea); border-radius: 6px; overflow: hidden; }
+  .ficha img { width: 100%; height: auto; display: block; }
+  .ficha-cuerpo { padding: 14px 16px 18px; }
+  .ficha-titulo { font-size: 20px; font-weight: bold; line-height: 1.2; margin-bottom: 8px; }
+  .dato { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; color: var(--verde); margin-bottom: 2px; }
+  .ficha p.texto { font-size: 15px; margin-top: 8px; }
+
+  .fechas { list-style: none; border-top: 1px solid var(--linea); }
+  .fechas li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 2px; border-bottom: 1px solid var(--linea); font-size: 17px; }
+  .fechas b { font-family: Arial, sans-serif; font-size: 14px; color: var(--verde); }
+
+  .cita { background: #fff; border-left: 5px solid var(--ocre); padding: 14px 18px; margin-bottom: 14px; font-size: 17px; font-style: italic; }
+  .autor { font-family: Arial, sans-serif; font-style: normal; font-size: 13px; font-weight: bold; color: var(--verde); margin-top: 8px; }
+
+  .lateral { background: #fff; border: 1px solid var(--linea); border-top: 5px solid var(--ocre); border-radius: 6px; padding: 20px 22px 24px; }
+  .lateral .sec-titulo { font-size: 22px; }
+  .lateral ul { padding-left: 18px; font-size: 15px; }
+  .lateral li { margin-bottom: 8px; }
+
+  .pie { background: var(--verde-osc); color: var(--crema); }
+  .pie .wrap { padding-top: 28px; padding-bottom: 30px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: start; }
+  .pie-titulo { font-size: 20px; font-weight: bold; margin-bottom: 6px; }
+  .pie p { font-family: Arial, sans-serif; font-size: 14px; }
+  .pie-nav { display: flex; flex-direction: column; gap: 6px; font-family: Arial, sans-serif; font-size: 14px; }
+  .pie-nav a { color: var(--crema); }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+    <a class="logo " href="#inicio"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%2052%22%20width%3D%22220%22%20height%3D%2252%22%3E%20%3Ccircle%20cx%3D%2226%22%20cy%3D%2226%22%20r%3D%2222%22%20fill%3D%22%232F5D3A%22%2F%3E%20%3Cpath%20d%3D%22M10%2038%20L21%2018%20L27%2028%20L32%2021%20L42%2038%20Z%22%20fill%3D%22%23F4EFE3%22%2F%3E%20%3Ccircle%20cx%3D%2234%22%20cy%3D%2215%22%20r%3D%224%22%20fill%3D%22%23D9A441%22%2F%3E%20%3Ctext%20x%3D%2258%22%20y%3D%2234%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20fill%3D%22%231E2A22%22%3ESenda%20Viva%3C%2Ftext%3E%20%3C%2Fsvg%3E" alt="Senda Viva, inicio" width="220" height="52"></a>
+    <nav class="menu">
+      <a href="#proxima">Próxima salida</a>
+      <a href="#rutas">Rutas</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#opiniones">Opiniones</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap pagina" id="inicio">
+
+  <main class="contenido">
+
+    <div class="hero">
+      <div>
+        <h1 class="hero-titulo">Caminar por la Sierra Norte, en buena compañía</h1>
+        <p class="eslogan">Sal, camina, respira</p>
+        <p class="hero-intro">Somos un club de Guadalajara que sale cada sábado a recorrer rutas de todos los niveles. Sin prisa, sin competir y con tortilla al llegar.</p>
+      </div>
+      <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%20width%3D%22560%22%20height%3D%22420%22%3E%20%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23CFE0D2%22%2F%3E%20%3Ccircle%20cx%3D%22410%22%20cy%3D%22120%22%20r%3D%2254%22%20fill%3D%22%23D9A441%22%2F%3E%20%3Cpath%20d%3D%22M0%20300%20L120%20170%20L210%20260%20L320%20140%20L440%20270%20L560%20190%20V420%20H0%20Z%22%20fill%3D%22%237FA287%22%2F%3E%20%3Cpath%20d%3D%22M0%20360%20C110%20300%20220%20340%20330%20310%20C430%20285%20500%20320%20560%20300%20V420%20H0%20Z%22%20fill%3D%22%232F5D3A%22%2F%3E%20%3Cpath%20d%3D%22M120%20420%20C150%20380%20190%20350%20250%20330%22%20stroke%3D%22%23F4EFE3%22%20stroke-width%3D%2210%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%222%2018%22%2F%3E%3C%2Fsvg%3E" alt="Montañas verdes con un sendero que sube hacia el sol" width="560" height="420">
+    </div>
+
+    <section class="bloque proxima" id="proxima">
+      <h2 class="sec-titulo">Próxima salida</h2>
+      <p class="fecha">Sábado 12 de diciembre</p   >
+      <p class="detalle">Hoces del río Dulce · 12 km · salida a las 8:30 desde la plaza de la Concordia.</p>
+      <a class="boton" href="#contacto">Quiero apuntarme</a>
+    </section>
+
+    <section class="bloque" id="rutas">
+      <h2 class="sec-titulo">Rutas de la temporada</h2>
+      <div class="fichas">
+        <article class="ficha">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%20width%3D%22560%22%20height%3D%22420%22%3E%20%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23E8DCC0%22%2F%3E%20%3Ccircle%20cx%3D%22410%22%20cy%3D%22120%22%20r%3D%2254%22%20fill%3D%22%23E7B866%22%2F%3E%20%3Cpath%20d%3D%22M0%20300%20L120%20170%20L210%20260%20L320%20140%20L440%20270%20L560%20190%20V420%20H0%20Z%22%20fill%3D%22%239DB89F%22%2F%3E%20%3Cpath%20d%3D%22M0%20360%20C110%20300%20220%20340%20330%20310%20C430%20285%20500%20320%20560%20300%20V420%20H0%20Z%22%20fill%3D%22%233E6E4A%22%2F%3E%20%3Cpath%20d%3D%22M0%20395%20C140%20360%20260%20380%20560%20350%22%20stroke%3D%22%237FA6C9%22%20stroke-width%3D%2222%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E" alt="Foto de un tramo del río Dulce entre colinas verdes">
+          <div class="ficha-cuerpo">
+            <h3 class="ficha-titulo">Hoces del río Dulce</h3>
+            <p class="dato">Dificultad: Media</p>
+            <p class="dato">12 km · 4 h</p>
+            <p class="texto">Un sendero junto al río entre paredes de roca, con zonas de sombra y varios miradores.</p>
+          </div>
+        </article>
+        <article class="ficha">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%20width%3D%22560%22%20height%3D%22420%22%3E%20%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23D5E4EC%22%2F%3E%20%3Ccircle%20cx%3D%22410%22%20cy%3D%22120%22%20r%3D%2254%22%20fill%3D%22%23F4EFE3%22%2F%3E%20%3Cpath%20d%3D%22M0%20300%20L120%20170%20L210%20260%20L320%20140%20L440%20270%20L560%20190%20V420%20H0%20Z%22%20fill%3D%22%238FA9B8%22%2F%3E%20%3Cpath%20d%3D%22M0%20360%20C110%20300%20220%20340%20330%20310%20C430%20285%20500%20320%20560%20300%20V420%20H0%20Z%22%20fill%3D%22%232F5D3A%22%2F%3E%20%3Cellipse%20cx%3D%22250%22%20cy%3D%22352%22%20rx%3D%22150%22%20ry%3D%2222%22%20fill%3D%22%237FA6C9%22%2F%3E%3C%2Fsvg%3E" alt="Laguna azul rodeada de pinos bajo un cielo claro">
+          <div class="ficha-cuerpo">
+            <h3 class="ficha-titulo">Laguna de Taravilla</h3>
+            <p class="dato">Dificultad: Fácil</p>
+            <p class="dato">7 km · 2 h 30 min</p>
+            <p class="texto">Un paseo llano alrededor de una laguna rodeada de pinar, ideal para ir en familia.</p>
+          </div>
+        </article>
+        <article class="ficha">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20420%22%20width%3D%22560%22%20height%3D%22420%22%3E%20%3Crect%20width%3D%22560%22%20height%3D%22420%22%20fill%3D%22%23EBD9C4%22%2F%3E%20%3Ccircle%20cx%3D%22410%22%20cy%3D%22120%22%20r%3D%2254%22%20fill%3D%22%23D9A441%22%2F%3E%20%3Cpath%20d%3D%22M0%20300%20L120%20170%20L210%20260%20L320%20140%20L440%20270%20L560%20190%20V420%20H0%20Z%22%20fill%3D%22%23B58B5E%22%2F%3E%20%3Cpath%20d%3D%22M0%20360%20C110%20300%20220%20340%20330%20310%20C430%20285%20500%20320%20560%20300%20V420%20H0%20Z%22%20fill%3D%22%234B6B3A%22%2F%3E%20%3Cpath%20d%3D%22M60%20380%20L120%20300%20L180%20380%20Z%20M170%20390%20L240%20290%20L310%20390%20Z%22%20fill%3D%22%232F4A2A%22%2F%3E%3C%2Fsvg%3E" alt="Pinar y montañas de la sierra al atardecer">
+          <div class="ficha-cuerpo">
+            <h3 class="ficha-titulo">Sierra de Pela</h3>
+            <p class="dato">Dificultad: Difícil</p>
+            <p class="dato">18 km · 7 h</p  >
+            <p class="texto">Ascensión larga con desnivel fuerte y vistas a tres provincias desde la cumbre.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloque" id="calendario">
+      <h2 class="sec-titulo">Calendario de salidas</h2>
+      <ul class="fechas">
+        <li><span>Hoces del río Dulce</span><b>Sáb 12 dic</b></li>
+        <li><span>Laguna de Taravilla</span><b>Sáb 19 dic</b></li>
+        <li><span>Ruta nocturna de Reyes</span><b>Mié 6 ene</b></li>
+        <li><span>Sierra de Pela</span><b>Sáb 9 ene</b></li>
+      </ul>
+    </section>
+
+    <section class="bloque" id="opiniones">
+      <h2 class="sec-titulo">Lo que dicen los socios</h2>
+      <blockquote class="cita">
+        <p>Entré para probar un sábado y llevo tres años. Nunca me había perdido tanto y tan bien acompañada.</p>
+        <p class="autor">Marta, socia desde 2022</p>
+      </blockquote>
+      <blockquote class="cita">
+        <p>Las rutas están bien explicadas y siempre hay alguien que espera al último. Eso lo cambia todo.</p>
+        <p class="autor">Iván, socio desde 2024</p>
+      </blockquote>
+    </section>
+
+  </main>
+
+  <aside class="lateral">
+    <h2 class="sec-titulo">Consejos para la primera salida</h2>
+    <ul>
+      <li>Calzado de montaña o zapatillas con buena suela.</li>
+      <li>Un litro y medio de agua como mínimo.</li>
+      <li>Gorra, crema solar y una capa para el viento.</li>
+      <li>Comida para el camino: tortilla incluida si te animas.</li>
+    </ul>
+  </aside>
+
+</div>
+
+<footer class="pie" id="contacto">
+  <div class="wrap">
+    <div>
+      <h3 class="pie-titulo">Contacto</h3>
+      <p>Club Senda Viva · Plaza de la Concordia, 4, Guadalajara · info@sendaviva.example · 600 000 000</p>
+    </div>
+    <nav class="pie-nav" aria-label="Enlaces legales">
+      <a href="#">Aviso legal</a>
+      <a href="#">Privacidad</a>
+      <a href="#">Cookies</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
