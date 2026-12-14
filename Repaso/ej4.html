@@ -66,33 +66,103 @@
 
   <section class="bloque">
     <h2 class="b-tit">Plazas y precios</h2>
-  <div class="t-titulo">Talleres de invierno 2026/27: plazas y precios</div>
-  <div class="tabla">
-    <div class="fila"><div class="celda cab">Taller</div><div class="celda cab">Día</div><div class="celda cab">Horario</div><div class="celda cab" style="text-align: right">Plazas</div><div class="celda cab" style="text-align: right">Socios</div><div class="celda cab" style="text-align: right">No socios</div></div>
-    <div class="fila"><div class="celda">Cerámica para todos</div><div class="celda">Martes</div><div class="celda">18:00–20:00</div><div class="celda" style="text-align: right">12</div><div class="celda" style="text-align: right">45 €</div><div class="celda" style="text-align: right">60 €</div></div>
-    <div class="fila"><div class="celda">Fotografía con el móvil</div><div class="celda">Jueves</div><div class="celda">17:30–19:00</div><div class="celda" style="text-align: right">15</div><div class="celda" style="text-align: right">30 €</div><div class="celda" style="text-align: right">42 €</div></div>
-    <div class="fila"><div class="celda">Coro del Ateneo</div><div class="celda">Miércoles</div><div class="celda">20:00–21:30</div><div class="celda" style="text-align: right">30</div><div class="celda" style="text-align: right">20 €</div><div class="celda" style="text-align: right">28 €</div></div>
-    <div class="fila"><div class="celda tot">Total de plazas</div><div class="celda tot"></div><div class="celda tot"></div><div class="celda tot" style="text-align: right">57</div><div class="celda tot" style="text-align: right"></div><div class="celda tot" style="text-align: right"></div></div>
-  </div>
+  <caption class="t-titulo">Talleres de invierno 2026/27: plazas y precios</caption>
+  <table class="tabla">
+
+    <thead>
+    <tr class="fila">
+        <th class="celda cab" scope="col">Taller</th>
+        <th class="celda cab" scope="col">Día</th>
+        <th class="celda cab" scope="col">Horario</th>
+        <th class="celda cab" scope="col">Plazas</th>
+        <th class="celda cab" scope="col">Socios</th>
+        <th class="celda cab" scope="col">No socios</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="fila">
+        <th class="celda" scope="row">Cerámica para todos</th>
+        <td class="celda num">Martes</td>
+        <td class="celda num">18:00–20:00</td>
+        <td class="celda num">12</td>
+        <td class="celda num" >45 €</td>
+        <td class="celda num" >60 €</td>
+    </tr>
+    <tr class="fila">
+        <th class="celda" scope="row">Fotografía con el móvil</th>
+        <td class="celda num">Jueves</td>
+        <td class="celda num">17:30–19:00</td>
+        <td class="celda num">15</td>
+        <td class="celda num" >30 €</td>
+        <td class="celda num" >42 €</td>
+    </tr>
+    <tr class="fila">
+        <th class="celda" scope="row">Coro del Ateneo</th>
+        <td class="celda num">Miércoles</td>
+        <td class="celda num">20:00–21:30</td>
+        <td class="celda num" >30</td>
+        <td class="celda num" >20 €</td>
+        <td class="celda num" >28 €</td>
+    </tr>
+    </tbody>
+    <tfoot>
+    <tr class="fila">
+        <th class="celda tot" scope="row">Total de plazas</th>
+        <td class="celda tot"></td>
+        <td class="celda tot"></td>
+        <td class="celda tot" >57</td>
+        <td class="celda tot" ></td>
+        <td class="celda tot" ></td>
+    </tr>
+    </tfoot>
+  </table>
   </section>
 
   <section class="bloque">
     <h2 class="b-tit">Uso de las salas</h2>
-  <div class="t-titulo">Uso de las salas por franja horaria</div>
-  <table class="tabla" border="1" cellpadding="6" width="100%" summary="Uso de las salas por franja horaria">
-    <tr class="fila"><td class="celda cab">&nbsp;</td><td class="celda cab"><b>Lunes</b></td><td class="celda cab"><b>Martes</b></td><td class="celda cab"><b>Miércoles</b></td><td class="celda cab"><b>Jueves</b></td><td class="celda cab"><b>Viernes</b></td></tr>
-    <tr class="fila"><td class="celda cab-f"><b>Mañana (10:00–14:00)</b></td><td class="celda">Exposición de grabados</td><td class="celda">Exposición de grabados</td><td class="celda">Exposición de grabados</td><td class="celda">Exposición de grabados</td><td class="celda">Exposición de grabados</td></tr>
-    <tr class="fila"><td class="celda cab-f"><b>Tarde (17:00–20:00)</b></td><td class="celda">Cerrado por limpieza</td><td class="celda">Taller de cerámica</td><td class="celda">Visitas escolares</td><td class="celda">Taller de fotografía</td><td class="celda">Cuentacuentos</td></tr>
-    <tr class="fila"><td class="celda cab-f"><b>Noche (20:00–22:00)</b></td><td class="celda">Cerrado por limpieza</td><td class="celda">&nbsp;</td><td class="celda">Coro del Ateneo</td><td class="celda">&nbsp;</td><td class="celda">Teatro de aficionados</td></tr>
+  <caption class="t-titulo">Uso de las salas por franja horaria</caption>
+  <table class="tabla">
+    <thead>
+      <tr class="fila">
+        <th class="celda cab">&nbsp;</th>
+        <th class="celda cab" scope="col"><b>Lunes</b></th>
+        <th class="celda cab" scope="col"><b>Martes</b></th>
+        <th class="celda cab" scope="col"><b>Miércoles</b></th>
+        <th class="celda cab" scope="col"><b>Jueves</b></th>
+        <th class="celda cab" scope="col"><b>Viernes</b></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="fila">
+        <th class="celda cab-f" scope="row"><b>Mañana (10:00–14:00)</b></th>
+        <td class="celda" colspan="5">Exposición de grabados</td>
+      </tr>
+      <tr class="fila">
+        <th class="celda cab-f" scope="row"><b>Tarde (17:00–20:00)</b></th>
+        <td class="celda">Cerrado por limpieza</td>
+        <td class="celda">Taller de cerámica</td>
+        <td class="celda">Visitas escolares</td>
+        <td class="celda">Taller de fotografía</td>
+        <td class="celda">Cuentacuentos</td>
+      </tr>
+      <tr class="fila">
+        <th class="celda cab-f" scope="row"><b>Noche (20:00–22:00)</b></th>
+        <td class="celda">Cerrado por limpieza</td>
+        <td class="celda">Libre</td>
+        <td class="celda">Coro del Ateneo</td>
+        <td class="celda">Libre</td>
+        <td class="celda">Teatro de aficionados</td>
+      </tr>
   </table>
   </section>
 
-  <table class="aviso-t"><tr><td><p>La inscripción está abierta hasta el 18 de diciembre.</p></td><td><a class="boton" href="#">Inscribirme</a></td></tr></table>
+  <div class="aviso-t"><p>La inscripción está abierta hasta el 18 de diciembre.</p><a class="boton" href="#">Inscribirme</a></div>
+  
 </main>
 
 <footer class="pie">
   <div class="wrap pie-in">Ateneo Jarama · Calle Mayor, 12 · info@ateneojarama.example</div>
 </footer>
 
-</body>
+</body> 
 </html>
