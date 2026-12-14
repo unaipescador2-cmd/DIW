@@ -60,29 +60,34 @@
   <h1 class="pag-t">Inscripción en un taller</h1>
   <p class="pag-s">Rellena el formulario y te confirmamos la plaza por correo en dos días laborables. <span class="rojo">*</span> Obligatorio.</p>
 
-  <form class="form" id="insc" action="#" method="post" novalidate>
+  <form class="form" id="insc" action="#" method="post" >
 
     <div class="campo">
-      <input class="in" type="text" id="nombre" name="nombre" placeholder="Nombre y apellidos *">
+        <label for="nombre">Nombre y apellidos (obligatorio)</label>
+      <input class="in" type="text" id="nombre" name="nombre" placeholder="Nombre y apellidos *" required minlength="3" maxlength="100">
     </div>
 
     <div class="campo">
-      <input class="in" type="text" id="email" name="email" placeholder="Correo electrónico *">
+        <label for="email">Correo electrónico (obligatorio)</label>
+      <input class="in" type="email" id="email" name="email" placeholder="Correo electrónico *" required>
     </div>
 
     <div class="campo">
-      <input class="in" type="text" id="tel" name="tel" placeholder="Teléfono">
-      <div class="ayuda">9 cifras, sin espacios</div>
+        <label for="tel">Teléfono (obligatorio)</label>
+      <input class="in" type="tel" id="tel" name="tel" placeholder="Teléfono *" required pattern="[0-9]{9}">
+      <p class="ayuda">9 cifras, sin espacios</p>
     </div>
 
     <div class="campo">
-      <input class="in" type="text" id="nac" name="nac" placeholder="Fecha de nacimiento (dd/mm/aaaa)">
+        <label for="nac">Fecha de nacimiento (obligatorio)</label>
+      <input class="in" type="date" id="nac" name="nac" placeholder="Fecha de nacimiento (dd/mm/aaaa)" required min="1900-01-01" max="2012-12-31">
       
     </div>
 
     <div class="campo">
-      <select id="taller" name="taller">
-        <option value="0">Elige un taller *</option>
+        <label for="taller">Taller (obligatorio)</label>
+      <select id="taller" name="taller" required>
+        <option value="">Elige un taller *</option>
         <option value="t0">Cerámica para todos</option>
         <option value="t1">Fotografía con el móvil</option>
         <option value="t2">Coro del Ateneo</option>
@@ -90,32 +95,40 @@
     </div>
 
     <div class="grupo">
-      <div class="grupo-t">Nivel <span class="rojo">*</span></div>
-      <div class="opc"><input type="radio" id="n-ini" name="nivel1"><span>Iniciación</span></div>
-      <div class="opc"><input type="radio" id="n-med" name="nivel2"><span>Intermedio</span></div>
-      <div class="opc"><input type="radio" id="n-ava" name="nivel3"><span>Avanzado</span></div>
+        <fieldset>
+      <legend class="grupo-t">Nivel <span class="rojo">*</span></legend>
+        <input type="radio" id="n-ini" name="nivel">
+    <label class="opc">Iniciación</label>
+        <input type="radio" id="n-med" name="nivel">
+    <label class="opc">Intermedio</label>
+        <input type="radio" id="n-ava" name="nivel"> 
+    <label class="opc">Avanzado</label>
+        </fieldset>
     </div>
 
     <div class="grupo">
-      <div class="grupo-t">¿Qué más te interesa?</div>
-      <div class="opc"><input type="checkbox" id="i-exp" name="i-exp"><span>Exposiciones</span></div>
-      <div class="opc"><input type="checkbox" id="i-con" name="i-con"><span>Conciertos</span></div>
-      <div class="opc"><input type="checkbox" id="i-tea" name="i-tea"><span>Teatro</span></div>
-    </div>
-
-    <div class="campo">
-      <textarea id="coment" name="coment" placeholder="¿Algo que debamos saber? (alergias, accesibilidad…)"></textarea>
+    <fieldset>
       
-    </div>
+      <legend class="grupo-t">¿Qué más te interesa?</legend>
+         <input type="checkbox" id="i-exp" name="i-exp">
+        <label class="opc">Exposiciones</label>
+         <input type="checkbox" id="i-con" name="i-con">
+        <label class="opc">Conciertos</label>
+        <input type="checkbox" id="i-tea" name="i-tea">
+        <label class="opc">Teatro</label>
+    </fieldset>
+
+    <label for ="coment">Comentarios</label>
+      <textarea id="coment" name="coment" maxlength="300" aria-describedby="coment-help" placeholder="¿Algo que debamos saber? (alergias, accesibilidad…)"></textarea>
 
     <div class="opc">
-      <input type="checkbox" id="legal" name="legal">
-      <span>He leído y acepto las <a href="#">condiciones de inscripción</a> <span class="rojo">*</span></span>
+      <input type="checkbox" id="legal" name="legal" required>
+      <label class="opc" for="legal">He leído y acepto las <a href="#">condiciones de inscripción</a> <span class="rojo">*</span></label>
     </div>
 
     <div class="botones">
-      <div class="boton" onclick="enviar()">Enviar inscripción</div>
-      <button class="boton sec">Cancelar</button>
+      <button class="boton" type="submit">Enviar inscripción</button>
+      <button class="boton sec" type="reset">Reestablecer</button>
     </div>
     
   </form>
